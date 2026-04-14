@@ -40,6 +40,7 @@ public class PollController {
 
     // ── Vote ───────────────────────────────────────────────────────────
     @PostMapping("/polls/{id}/vote")
+    @PreAuthorize("isAuthenticated()")
     public String vote(@PathVariable Long id,
                        @RequestParam Long optionId,
                        @AuthenticationPrincipal User user,
@@ -51,6 +52,7 @@ public class PollController {
 
     // ── Comments ───────────────────────────────────────────────────────
     @PostMapping("/polls/{id}/comments")
+    @PreAuthorize("isAuthenticated()")
     public String addComment(@PathVariable Long id,
                              @RequestParam String content,
                              @AuthenticationPrincipal User user) {

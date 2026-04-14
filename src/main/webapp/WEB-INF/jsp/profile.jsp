@@ -44,8 +44,10 @@
           <input type="email" name="email" class="form-control" value="${user.email}" required>
         </sec:authorize>
         <sec:authorize access="!hasRole('TEACHER')">
-          <input type="email" class="form-control bg-light" value="${user.email}" disabled>
-          <div class="form-text">Email cannot be changed by students.</div>
+          <%-- disabled fields don't submit — use readonly + hidden input instead --%>
+          <input type="email" class="form-control bg-light" value="${user.email}" readonly>
+          <input type="hidden" name="email" value="${user.email}"/>
+          <div class="form-text text-muted">Email cannot be changed by students.</div>
         </sec:authorize>
       </div>
 

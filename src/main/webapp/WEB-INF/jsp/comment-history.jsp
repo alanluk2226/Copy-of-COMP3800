@@ -1,11 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Comment History – OnlineCourse</title>
+  <title><fmt:message key="commentHistory.title"/> – OnlineCourse</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>body { background: #f8f9fa; }</style>
@@ -13,13 +14,15 @@
 <body>
 <%@ include file="navbar.jsp" %>
 <div class="container py-4">
-  <h2 class="fw-bold mb-4"><i class="bi bi-chat-left-text me-2 text-primary"></i>My Comment History</h2>
+  <h2 class="fw-bold mb-4">
+    <i class="bi bi-chat-left-text me-2 text-primary"></i><fmt:message key="commentHistory.title"/>
+  </h2>
 
   <c:choose>
     <c:when test="${empty comments}">
       <div class="alert alert-light text-center py-5">
         <i class="bi bi-chat-x display-5 text-muted d-block mb-2"></i>
-        You haven't posted any comments yet.
+        <fmt:message key="commentHistory.noComments"/>
       </div>
     </c:when>
     <c:otherwise>
@@ -29,9 +32,9 @@
             <thead class="table-light">
               <tr>
                 <th>#</th>
-                <th>Comment</th>
-                <th>Posted On</th>
-                <th>Context</th>
+                <th><fmt:message key="commentHistory.comment"/></th>
+                <th><fmt:message key="commentHistory.postedOn"/></th>
+                <th><fmt:message key="commentHistory.context"/></th>
               </tr>
             </thead>
             <tbody>
@@ -44,12 +47,12 @@
                     <c:choose>
                       <c:when test="${not empty comment.lectureId}">
                         <a href="${pageContext.request.contextPath}/lectures/${comment.lectureId}" class="badge bg-primary text-decoration-none">
-                          <i class="bi bi-book me-1"></i>Lecture #${comment.lectureId}
+                          <i class="bi bi-book me-1"></i><fmt:message key="common.lecture"/> #${comment.lectureId}
                         </a>
                       </c:when>
                       <c:when test="${not empty comment.pollId}">
                         <a href="${pageContext.request.contextPath}/polls/${comment.pollId}" class="badge bg-success text-decoration-none">
-                          <i class="bi bi-bar-chart me-1"></i>Poll #${comment.pollId}
+                          <i class="bi bi-bar-chart me-1"></i><fmt:message key="common.poll"/> #${comment.pollId}
                         </a>
                       </c:when>
                       <c:otherwise><span class="text-muted">—</span></c:otherwise>

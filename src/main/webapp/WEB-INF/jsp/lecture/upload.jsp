@@ -1,12 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Upload Files – OnlineCourse</title>
+  <title><fmt:message key="lecture.batchUpload"/> – OnlineCourse</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>body { background: #f8f9fa; }</style>
@@ -16,9 +16,9 @@
 <div class="container py-4" style="max-width:800px">
   <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/">Home</a></li>
+      <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/"><fmt:message key="nav.home"/></a></li>
       <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/lectures/${lecture.id}">${lecture.title}</a></li>
-      <li class="breadcrumb-item active">Upload Files</li>
+      <li class="breadcrumb-item active"><fmt:message key="lecture.batchUpload"/></li>
     </ol>
   </nav>
 
@@ -37,41 +37,40 @@
 
   <div class="card mb-4 p-4">
     <h4 class="fw-bold mb-3">
-      <i class="bi bi-cloud-upload me-2 text-primary"></i>Batch Upload – ${lecture.title}
+      <i class="bi bi-cloud-upload me-2 text-primary"></i><fmt:message key="lecture.batchUpload"/> – ${lecture.title}
     </h4>
     <form action="${pageContext.request.contextPath}/teacher/lectures/${lecture.id}/upload"
           method="post" enctype="multipart/form-data">
       <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
       <div class="mb-3">
-        <label class="form-label fw-semibold">Select Files (hold Ctrl/Cmd for multiple)</label>
+        <label class="form-label fw-semibold"><fmt:message key="lecture.selectFiles"/></label>
         <input type="file" name="files" class="form-control" multiple required>
-        <div class="form-text">Accepted: PDF, PPT, PPTX, DOC, DOCX, ZIP, etc. Max 50MB per file.</div>
       </div>
       <button type="submit" class="btn btn-primary">
-        <i class="bi bi-upload me-1"></i>Upload Files
+        <i class="bi bi-upload me-1"></i><fmt:message key="lecture.uploadFiles"/>
       </button>
       <a href="${pageContext.request.contextPath}/lectures/${lecture.id}" class="btn btn-outline-secondary ms-2">
-        Back to Lecture
+        <fmt:message key="admin.cancel"/>
       </a>
     </form>
   </div>
 
   <div class="card">
     <div class="card-header bg-white fw-semibold py-3">
-      <i class="bi bi-files me-2 text-primary"></i>Uploaded Files
+      <i class="bi bi-files me-2 text-primary"></i><fmt:message key="lecture.uploadedFiles"/>
     </div>
     <div class="card-body">
       <c:choose>
         <c:when test="${empty materials}">
-          <p class="text-muted mb-0"><i class="bi bi-inbox me-1"></i>No files uploaded yet.</p>
+          <p class="text-muted mb-0"><i class="bi bi-inbox me-1"></i><fmt:message key="lecture.noFiles"/></p>
         </c:when>
         <c:otherwise>
           <table class="table table-hover mb-0">
             <thead class="table-light">
               <tr>
-                <th>File Name</th>
-                <th>Uploaded</th>
-                <th>Actions</th>
+                <th><fmt:message key="lecture.fileName"/></th>
+                <th><fmt:message key="lecture.uploadedAt"/></th>
+                <th><fmt:message key="lecture.actions"/></th>
               </tr>
             </thead>
             <tbody>

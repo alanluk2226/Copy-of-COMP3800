@@ -147,6 +147,7 @@ public class LectureController {
 
     // ── Comments ───────────────────────────────────────────────────────
     @PostMapping("/lectures/{id}/comments")
+    @PreAuthorize("isAuthenticated()")
     public String addComment(@PathVariable Long id,
                              @RequestParam String content,
                              @AuthenticationPrincipal User user) {

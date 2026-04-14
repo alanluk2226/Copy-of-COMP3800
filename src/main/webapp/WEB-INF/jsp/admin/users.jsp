@@ -1,11 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage Users – OnlineCourse</title>
+  <title><fmt:message key="admin.users"/> – OnlineCourse</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>body { background: #f8f9fa; }</style>
@@ -14,9 +15,9 @@
 <%@ include file="../navbar.jsp" %>
 <div class="container py-4">
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Manage Users</h2>
+    <h2 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i><fmt:message key="admin.users"/></h2>
     <a href="${pageContext.request.contextPath}/teacher/users/add" class="btn btn-primary">
-      <i class="bi bi-person-plus me-1"></i>Add User
+      <i class="bi bi-person-plus me-1"></i><fmt:message key="admin.addUser"/>
     </a>
   </div>
 
@@ -39,13 +40,13 @@
         <thead class="table-light">
           <tr>
             <th>ID</th>
-            <th>Username</th>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th><fmt:message key="admin.username"/></th>
+            <th><fmt:message key="admin.fullName"/></th>
+            <th><fmt:message key="admin.email"/></th>
+            <th><fmt:message key="admin.phone"/></th>
+            <th><fmt:message key="admin.role"/></th>
+            <th><fmt:message key="admin.status"/></th>
+            <th><fmt:message key="admin.actions"/></th>
           </tr>
         </thead>
         <tbody>
@@ -69,10 +70,10 @@
               <td>
                 <c:choose>
                   <c:when test="${u.enabled}">
-                    <span class="badge bg-success">Active</span>
+                    <span class="badge bg-success"><fmt:message key="admin.active"/></span>
                   </c:when>
                   <c:otherwise>
-                    <span class="badge bg-secondary">Disabled</span>
+                    <span class="badge bg-secondary"><fmt:message key="admin.disabled"/></span>
                   </c:otherwise>
                 </c:choose>
               </td>

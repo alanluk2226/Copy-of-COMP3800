@@ -42,8 +42,12 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Allow all internal FORWARD dispatches (JSP rendering)
                 .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
-                // Public URLs
+                // Public URLs — index, login, register, static resources
                 .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**", "/h2-console/**").permitAll()
+                // Unregistered users can READ lecture and poll pages (but not comment/vote — enforced below)
+                .requestMatchers("/lectures/{id}", "/polls/{id}").permitAll()
+                // File download also readable by guests (spec: "read content on all pages")
+                .requestMatchers("/lectures/materials/*/download").permitAll()
                 // Teacher-only
                 .requestMatchers("/teacher/**").hasRole("TEACHER")
                 // Everything else requires login
